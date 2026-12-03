@@ -22,8 +22,6 @@
       text-align: center;
       margin-bottom: 24px;
     }
-
-    /* Bài 3: Danh sách sản phẩm */
     .product-list {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -68,8 +66,6 @@
     .btn-add:hover {
       background: #4cae4c;
     }
-
-    /* Bài 4: Giỏ hàng */
     .cart-box {
       background: #fff;
       border-radius: 10px;
@@ -149,13 +145,10 @@
   </style>
 </head>
 <body>
-  <!-- BÀI 3 -->
   <div class="container">
     <h1>Danh sách sản phẩm</h1>
     <div class="product-list" id="productList"></div>
   </div>
-
-  <!-- BÀI 4 -->
   <div class="container">
     <h2>Giỏ hàng của bạn</h2>
     <div class="cart-box">
@@ -164,8 +157,6 @@
   </div>
 
   <script>
-    // Dữ liệu sản phẩm (Bài 3)
-    // Ảnh SVG nhúng trực tiếp để vẫn hiển thị khi mở trang trên máy cục bộ.
     function createCoffeeImage(label, color, beanColor) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
         <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#24180f"/></linearGradient></defs>
@@ -181,18 +172,15 @@
       { name: "Cà phê xanh", price: 180000, imgUrl: createCoffeeImage("CÀ PHÊ XANH", "#57745a", "#58743d") }
     ];
 
-    // Mảng giỏ hàng khởi tạo mẫu giống hình (Bài 4)
     let cart = [
       { name: "Cà phê xanh", price: 180000, quantity: 1 },
       { name: "Cà phê Arabica", price: 120000, quantity: 2 }
     ];
 
-    // Định dạng tiền tệ: 120000 -> 120.000đ
     function formatVND(amount) {
       return amount.toLocaleString("vi-VN") + "đ";
     }
 
-    // Render danh sách sản phẩm (Bài 3)
     function renderProducts() {
       const productListEl = document.getElementById("productList");
       productListEl.innerHTML = "";
@@ -226,7 +214,6 @@
       });
     }
 
-    // Thêm sản phẩm vào mảng cart
     function addToCart(productIndex) {
       const selected = products[productIndex];
       const existing = cart.find((c) => c.name === selected.name);
@@ -242,8 +229,7 @@
       }
       renderCart();
     }
-
-    // Tăng / giảm số lượng
+    
     function changeQuantity(index, delta) {
       cart[index].quantity += delta;
       if (cart[index].quantity <= 0) {
@@ -252,13 +238,11 @@
       renderCart();
     }
 
-    // Xóa sản phẩm khỏi giỏ hàng
     function removeItem(index) {
       cart.splice(index, 1);
       renderCart();
     }
 
-    // Thanh toán
     function checkout() {
       if (cart.length === 0) {
         alert("Giỏ hàng đang trống!");
@@ -270,7 +254,6 @@
       renderCart();
     }
 
-    // Render giỏ hàng + tính thành tiền & tổng tiền (Bài 4)
     function renderCart() {
       const cartContentEl = document.getElementById("cartContent");
 
