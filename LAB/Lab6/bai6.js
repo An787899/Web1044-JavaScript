@@ -50,14 +50,13 @@ class Library {
   }
 }
 
-// Ví dụ chạy thử nghiệp vụ
 const lib = new Library("Thư viện FPT");
 const b1 = new Book("B01", "Lập trình JavaScript cơ bản", "Nguyễn Văn B");
 const b2 = new Book("B02", "Cấu trúc dữ liệu và giải thuật", "Trần Thị C");
 lib.addBook(b1);
 lib.addBook(b2);
 
-console.log(b1.borrow("Lê Minh")); // Mượn thành công
-console.log(b1.borrow("Phạm Hoa")); // Báo đang được mượn
-console.log(lib.getAvailableBooks()); // Chỉ còn B02
-console.log(b1.returnBook()); // Trả sách thành công
+console.log(b1.borrow("Lê Minh"));
+console.log(b1.borrow("Phạm Hoa"));
+console.log(lib.getAvailableBooks());
+console.log(b1.returnBook());
