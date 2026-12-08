@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bài 6 - UX flow bán hàng</title>
+  <style>
+    :root { --ink:#202b26; --muted:#68756e; --green:#176b4a; --mint:#e8f4ed; --line:#e5ebe7; --paper:#fff; --bg:#f5f7f4; --orange:#d87531; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 Arial,sans-serif; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .topbar { background:#143d2c; color:#fff; text-align:center; padding:9px 16px; font-size:13px; }
+    header { background:var(--paper); border-bottom:1px solid var(--line); }
+    .nav { max-width:1120px; margin:auto; padding:17px 22px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { color:var(--green); font-size:23px; font-weight:800; letter-spacing:-.7px; }
+    .nav-note { color:var(--muted); font-size:13px; }
+    .cart-link { border:1px solid var(--line); background:#fff; padding:9px 13px; border-radius:10px; font-weight:700; color:var(--ink); }
+    main { max-width:1120px; margin:30px auto 64px; padding:0 22px; }
+    .intro { margin-bottom:22px; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+    h1 { font-size:clamp(27px,4vw,38px); letter-spacing:-1.2px; margin:5px 0; }
+    .intro p { color:var(--muted); margin:0; }
+    .steps { display:flex; align-items:center; gap:9px; margin:24px 0; color:#7c8781; font-size:13px; }
+    .step { display:flex; align-items:center; gap:8px; }
+    .step b { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#e4e9e5; color:#59665f; }
+    .step.active { color:var(--green); font-weight:700; }
+    .step.active b,.step.done b { background:var(--green); color:#fff; }
+    .step-line { width:34px; border-top:1px solid #d8dfda; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:22px; align-items:start; }
+    .section-card,.summary,.tips { background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 18px #183b2910; }
+    .section-card { padding:22px; }
+    .section-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px; }
+    h2 { font-size:19px; margin:0; }
+    .section-title small { color:var(--muted); }
+    .products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+    .product { border:1px solid var(--line); border-radius:13px; padding:12px; position:relative; }
+    .product img { width:100%; height:130px; object-fit:cover; border-radius:9px; background:#eef1ee; }
+    .badge { position:absolute; top:19px; left:19px; background:#fff; color:var(--green); border-radius:20px; padding:4px 8px; font-size:11px; font-weight:700; }
+    .product h3 { font-size:15px; margin:10px 0 2px; }
+    .product p { color:var(--muted); font-size:12px; margin:0 0 9px; min-height:18px; }
+    .price-row { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    .price { color:var(--green); font-weight:800; }
+    .add { border:0; border-radius:8px; background:var(--green); color:white; padding:8px 11px; font-weight:700; }
+    .add:hover,.primary:hover { background:#0f5439; }
+    .shipping-hint { background:#f1f7f2; color:#345a43; border-radius:10px; padding:11px 13px; margin-top:16px; font-size:13px; }
+    .summary { padding:19px; position:sticky; top:16px; }
+    .summary-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .count { color:var(--muted); font-size:13px; }
+    #cart-items { padding:3px 0; }
+    .empty { color:var(--muted); text-align:center; padding:20px 0; }
+    .cart-item { display:grid; grid-template-columns:1fr auto; gap:5px; padding:12px 0; border-bottom:1px solid #eef1ee; }
+    .item-name { font-weight:700; font-size:14px; }
+    .item-price { font-size:13px; color:var(--muted); }
+    .quantity { display:flex; align-items:center; gap:8px; }
+    .quantity button { width:27px; height:27px; border:1px solid var(--line); background:white; border-radius:7px; }
+    .remove { background:none; border:0; color:#8a5548; font-size:12px; padding:4px 0; }
+    .coupon { display:flex; gap:7px; margin:14px 0; }
+    .coupon input { min-width:0; flex:1; border:1px solid #dce3de; border-radius:8px; padding:9px; }
+    .coupon button { border:1px solid #cbd8cf; background:#fff; color:var(--green); border-radius:8px; padding:0 11px; font-weight:700; }
+    .totals { border-top:1px solid var(--line); padding-top:11px; }
+    .total-row { display:flex; justify-content:space-between; margin:7px 0; color:var(--muted); font-size:14px; }
+    .total-row.final { color:var(--ink); font-size:18px; font-weight:800; margin-top:11px; }
+    .primary { width:100%; background:var(--green); color:white; border:0; border-radius:10px; padding:13px; font-weight:800; margin-top:12px; }
+    .secure { text-align:center; color:var(--muted); font-size:12px; margin:10px 0 0; }
+    .tips { margin-top:22px; padding:18px 22px; }
+    .tips h2 { margin-bottom:10px; }
+    .tips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .tip { background:#f7f9f7; border-radius:10px; padding:12px; font-size:13px; }
+    .tip strong { display:block; margin-bottom:3px; color:var(--green); }
+    .notice { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); opacity:0; background:#202b26; color:#fff; padding:11px 16px; border-radius:10px; transition:.2s; pointer-events:none; box-shadow:0 5px 20px #0002; }
+    .notice.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:800px) { .layout { grid-template-columns:1fr; } .summary { position:static; } }
+    @media(max-width:560px) { main { padding:0 14px; margin-top:22px; } .nav { padding:14px; } .nav-note { display:none; } .products { grid-template-columns:1fr 1fr; } .product img { height:105px; } .section-card { padding:15px; } .tips-grid { grid-template-columns:1fr; } .steps { gap:5px; font-size:11px; } .step { gap:5px; } .step-line { width:12px; } }
+  </style>
+</head>
+<body>
+  <header><div class="nav"><div class="brand">MỘC COFFEE</div><div class="nav-note">Cà phê ngon, chọn mua thật dễ</div><button class="cart-link" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Giỏ hàng <span id="nav-count">(0)</span></button></div></header>
+  <main>
+    <div class="intro"><div class="eyebrow">Bài 6 · Gợi ý UX cho flow bán hàng</div><h1>Chọn cà phê bạn yêu thích</h1><p>Thông tin giá, giao hàng và tổng tiền luôn rõ ràng trước khi đặt hàng.</p></div>
+    <div class="steps" aria-label="Tiến trình mua hàng"><div class="step active"><b>1</b> Chọn sản phẩm</div><div class="step-line"></div><div class="step"><b>2</b> Kiểm tra giỏ</div><div class="step-line"></div><div class="step"><b>3</b> Đặt hàng</div></div>
+    <div class="layout">
+      <section class="section-card" aria-labelledby="products-title"><div class="section-title"><h2 id="products-title">Cà phê rang xay</h2><small>Giao nhanh 1–2 ngày</small></div>
+        <div class="products">
+          <article class="product"><span class="badge">Bán chạy</span><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&auto=format&fit=crop&q=80" alt="Hạt cà phê Arabica rang"><h3>Arabica Đà Lạt</h3><p>Vị trái cây · rang vừa</p><div class="price-row"><span class="price">120.000₫</span><button class="add" onclick="addToCart(1)">Thêm</button></div></article>
+          <article class="product"><span class="badge">Đậm vị</span><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80" alt="Tách cà phê Robusta"><h3>Robusta Buôn Ma Thuột</h3><p>Đậm đà · rang đậm</p><div class="price-row"><span class="price">90.000₫</span><button class="add" onclick="addToCart(2)">Thêm</button></div></article>
+          <article class="product"><span class="badge">Mới</span><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&auto=format&fit=crop&q=80" alt="Hạt cà phê xanh"><h3>Blend Mộc House</h3><p>Cân bằng · pha máy hoặc phin</p><div class="price-row"><span class="price">150.000₫</span><button class="add" onclick="addToCart(3)">Thêm</button></div></article>
+        </div>
+      </section>
+      <aside class="summary" id="cart" aria-labelledby="cart-title"><div class="summary-head"><h2 id="cart-title">Giỏ hàng</h2><span class="count" id="item-count">0 sản phẩm</span></div><div id="cart-items"><div class="empty">Giỏ hàng đang trống.<br>Thêm món bạn thích để tiếp tục nhé.</div></div>
+        <div class="coupon"><input id="coupon-code" aria-label="Mã giảm giá" placeholder="Nhập mã giảm giá"><button onclick="applyCoupon()">Áp dụng</button></div>
+        <div class="totals"><div class="total-row"><span>Tạm tính</span><span id="subtotal">0₫</span></div><div class="total-row"><span>Phí giao hàng</span><span id="shipping">—</span></div><div class="total-row" id="discount-row" hidden><span>Giảm giá</span><span id="discount">−0₫</span></div><div class="total-row final"><span>Tổng cộng</span><span id="grand-total">0₫</span></div></div>
+        <button class="primary" onclick="checkout()">Tiếp tục đặt hàng</button>
+      </aside>
+    </div>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { id: 1, name: "Arabica Đà Lạt", price: 120000 },
+      { id: 2, name: "Robusta Buôn Ma Thuột", price: 90000 },
+      { id: 3, name: "Blend Mộc House", price: 150000 }
+    ];
+    const cart = {};
+    let couponApplied = false;
+    const money = value => new Intl.NumberFormat("vi-VN").format(value) + "₫";
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      showNotice("Đã thêm sản phẩm vào giỏ hàng");
+    }
+    function updateQuantity(id, amount) {
+      cart[id] = (cart[id] || 0) + amount;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+    function renderCart() {
+      const entries = products.filter(product => cart[product.id]);
+      const quantity = entries.reduce((sum, product) => sum + cart[product.id], 0);
+      const subtotal = entries.reduce((sum, product) => sum + product.price * cart[product.id], 0);
+      const shipping = subtotal === 0 ? 0 : subtotal >= 300000 ? 0 : 25000;
+      const discount = couponApplied && subtotal >= 200000 ? Math.min(30000, subtotal) : 0;
+      document.getElementById("nav-count").textContent = `(${quantity})`;
+      document.getElementById("item-count").textContent = `${quantity} sản phẩm`;
+      document.getElementById("subtotal").textContent = money(subtotal);
+      document.getElementById("shipping").textContent = subtotal === 0 ? "—" : shipping === 0 ? "Miễn phí" : money(shipping);
+      document.getElementById("discount-row").hidden = discount === 0;
+      document.getElementById("discount").textContent = "−" + money(discount);
+      document.getElementById("grand-total").textContent = money(subtotal + shipping - discount);
+      document.getElementById("remaining").textContent = money(Math.max(0, 300000 - subtotal));
+      const list = document.getElementById("cart-items");
+      if (!entries.length) { list.innerHTML = '<div class="empty">Giỏ hàng đang trống.<br>Thêm món bạn thích để tiếp tục nhé.</div>'; return; }
+      list.innerHTML = entries.map(product => `<div class="cart-item"><div><div class="item-name">${product.name}</div><div class="item-price">${money(product.price)} / gói</div><button class="remove" onclick="updateQuantity(${product.id}, -${cart[product.id]})">Xóa</button></div><div class="quantity"><button aria-label="Giảm số lượng ${product.name}" onclick="updateQuantity(${product.id}, -1)">−</button><strong>${cart[product.id]}</strong><button aria-label="Tăng số lượng ${product.name}" onclick="updateQuantity(${product.id}, 1)">+</button></div></div>`).join("");
+    }
+    function applyCoupon() {
+      const code = document.getElementById("coupon-code").value.trim().toUpperCase();
+      if (code !== "MOC30") { showNotice("Mã chưa hợp lệ. Hãy thử mã MOC30"); return; }
+      const subtotal = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0);
+      if (subtotal < 200000) { showNotice("Đơn từ 200.000₫ mới áp dụng được mã này"); return; }
+      couponApplied = true; renderCart(); showNotice("Đã áp dụng mã MOC30, giảm 30.000₫");
+    }
+    function checkout() {
+      const quantity = Object.values(cart).reduce((sum, value) => sum + value, 0);
+      if (!quantity) { showNotice("Giỏ hàng đang trống. Hãy chọn sản phẩm trước nhé"); return; }
+      showNotice("Bước tiếp theo: nhập thông tin nhận hàng và xác nhận đơn");
+    }
+    let noticeTimer;
+    function showNotice(message) {
+      const notice = document.getElementById("notice");
+      notice.textContent = message; notice.classList.add("show");
+      clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notice.classList.remove("show"), 2400);
+    }
+    renderCart();
+  </script>
+</body>
+</html>
